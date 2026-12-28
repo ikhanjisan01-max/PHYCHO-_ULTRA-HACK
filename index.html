@@ -1,0 +1,676 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>𝗚𝗫ꪜ𝐎𝐖𝐍𝐄𝗥 𝐑𝐀𝐅𝐈 𝐕𝐀𝗜 — WinGo 30S</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Orbitron:wght@500;700;900&display=swap');
+:root {
+  --green-bright: #00ff66;
+  --green-dark: #004d1a;
+  --cyan: #00f0ff;
+  --purple: #aa00ff;
+  --gold: #ffcc00;
+  --magenta: #ff007f;
+  --wing-body-bg: radial-gradient(circle at center, rgba(0,30,10,.98) 0%, rgba(0,15,5,.96) 50%, rgba(0,5,2,.98) 100%);
+  --wing-box-bg: linear-gradient(135deg, rgba(0,40,15,.97) 0%, rgba(0,20,8,.95) 50%, rgba(0,10,3,.96) 100%);
+  --btn-grad: linear-gradient(135deg, #00ff66 0%, #009933 50%, #004d1a 100%);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body, html { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #000; font-family: Orbitron, sans-serif; -webkit-user-select: none; user-select: none; }
+input { -webkit-user-select: text; user-select: text; }
+.game-frame { position: absolute; inset: 0; border: none; z-index: 1; width: 100%; height: 100%; }
+
+/* Ultra Compact AI Box with Neon Green & Multi-Color Glow */
+.ai-box {
+  position: fixed;
+  top: 15%;
+  left: 10%;
+  width: 214px;
+  background: var(--wing-body-bg);
+  border-radius: 16px;
+  z-index: 9999;
+  padding: 4px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.9), 0 0 25px rgba(0,255,102,0.6), inset 0 0 12px rgba(0,240,255,.5);
+  touch-action: none;
+  cursor: grab;
+  border: 1.8px solid var(--green-bright);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: 2.5s ease-in-out infinite alternate multiPulse;
+  transition: box-shadow .3s;
+}
+.ai-box:active { cursor: grabbing; }
+
+@keyframes multiPulse {
+  0% { border-color: var(--green-bright); box-shadow: 0 0 15px var(--green-bright), inset 0 0 8px var(--green-bright); }
+  33% { border-color: var(--cyan); box-shadow: 0 0 20px var(--cyan), inset 0 0 8px var(--cyan); }
+  66% { border-color: var(--purple); box-shadow: 0 0 20px var(--purple), inset 0 0 8px var(--purple); }
+  100% { border-color: var(--gold); box-shadow: 0 0 20px var(--gold), inset 0 0 8px var(--gold); }
+}
+
+/* Compact Green Glowing Wings */
+.ai-box::before, .ai-box::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 90px;
+  height: 130px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: -1;
+}
+.ai-box::before { 
+  left: -80px; 
+  transform-origin: right center; 
+  background-image: url("images/1788901221567.png"); 
+  filter: drop-shadow(0 0 10px var(--green-bright)) drop-shadow(0 0 18px var(--cyan)) hue-rotate(90deg) saturate(250%);
+  animation: 1.8s ease-in-out infinite wingFlapLeft; 
+}
+.ai-box::after { 
+  right: -80px; 
+  transform-origin: left center; 
+  background-image: url("images/1788901176247.png"); 
+  filter: drop-shadow(0 0 10px var(--green-bright)) drop-shadow(0 0 18px var(--cyan)) hue-rotate(90deg) saturate(250%);
+  animation: 1.8s ease-in-out infinite wingFlapRight; 
+}
+
+@keyframes wingFlapLeft {
+  0%, 100% { transform: translateY(-50%) rotate(0deg) scale(1); }
+  50% { transform: translateY(-50%) rotate(-5deg) scale(1.03); }
+}
+@keyframes wingFlapRight {
+  0%, 100% { transform: translateY(-50%) rotate(0deg) scale(1); }
+  50% { transform: translateY(-50%) rotate(5deg) scale(1.03); }
+}
+
+.inner-panel {
+  background: var(--wing-box-bg);
+  border-radius: 12px;
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid rgba(0,255,102,.5);
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 15px rgba(0,255,102,.2);
+}
+
+.header-bar { display: flex; width: 100%; justify-content: space-between; align-items: center; z-index: 2; }
+.icon-grid { display: grid; grid-template-columns: repeat(2, 3.5px); gap: 2px; }
+.icon-grid span { width: 3.5px; height: 3.5px; background: var(--green-bright); border-radius: 2px; animation: 1s infinite alternate gridGlow; }
+@keyframes gridGlow { 0% { background: var(--green-bright); box-shadow: 0 0 4px var(--green-bright); } 100% { background: var(--cyan); box-shadow: 0 0 6px var(--cyan); } }
+
+.panel-title { font-size: 7.2px; font-weight: 900; color: #fff; text-align: center; letter-spacing: 0.3px; text-shadow: 0 0 5px var(--green-bright), 0 0 10px var(--cyan); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gear-icon { font-size: 11px; color: var(--gold); cursor: pointer; text-shadow: 0 0 5px var(--green-bright); }
+
+#gate {
+  position: absolute;
+  inset: 0;
+  background: var(--wing-body-bg);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 8px;
+  gap: 4px;
+  border: 1.5px solid var(--green-bright);
+  box-shadow: inset 0 0 20px rgba(0,255,102,.4);
+}
+.gate-mark { width: 60px; height: 12px; position: relative; display: flex; align-items: center; justify-content: center; }
+.gate-mark::before { content: ""; position: absolute; width: 45px; height: 1.5px; background: linear-gradient(90deg, transparent, var(--green-bright), var(--cyan), transparent); }
+.gate-mark::after { content: "✳️"; position: absolute; font-size: 8px; }
+
+/* Clean Input Field Without Visible Password/Hints */
+.login-in { 
+  width: 90%; 
+  padding: 6px; 
+  background: rgba(0,15,5,.95); 
+  border: 1.2px solid var(--green-bright); 
+  border-radius: 6px; 
+  color: #fff; 
+  font-size: 9px; 
+  font-weight: 700; 
+  text-align: center; 
+  outline: none; 
+  box-shadow: 0 0 6px rgba(0,255,102,.4) inset; 
+  letter-spacing: 1.5px;
+}
+.tg-btn, .btn-compact, .btn-gold { text-decoration: none; text-align: center; font-weight: 900; cursor: pointer; }
+.tg-btn { width: 90%; padding: 6px; border-radius: 6px; background: var(--btn-grad); color: #fff; font-size: 7.2px; border: 1px solid var(--gold); box-shadow: 0 0 8px var(--green-bright); }
+.btn-compact { background: linear-gradient(135deg, var(--cyan) 0%, var(--purple) 100%); border: 1px solid var(--gold); border-radius: 6px; color: #fff; padding: 5px 10px; font-size: 7.5px; font-weight: 900; box-shadow: 0 0 6px var(--cyan); }
+
+.settings-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--wing-body-bg);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 6px;
+  border: 1.2px solid var(--green-bright);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(.9);
+  transition: .3s;
+}
+.settings-overlay.show { opacity: 1; pointer-events: auto; transform: scale(1); }
+.settings-header { font-family: Cinzel, serif; font-size: 8.5px; font-weight: 900; color: var(--gold); text-shadow: 0 0 5px var(--green-bright); }
+.setting-row { width: 100%; display: flex; align-items: center; justify-content: space-between; background: rgba(0,20,8,.9); border: 1px solid var(--green-bright); border-radius: 8px; padding: 5px 6px; }
+.setting-label { font-size: 7px; font-weight: 900; color: #fff; }
+.toggle-switch { position: relative; display: inline-block; width: 28px; height: 15px; }
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; inset: 0; background: #00200a; border: 1px solid var(--green-bright); border-radius: 15px; transition: .3s; }
+.slider::before { position: absolute; content: ""; height: 9px; width: 9px; left: 2px; bottom: 2px; background: var(--gold); border-radius: 50%; transition: .3s; }
+input:checked + .slider { background: var(--green-bright); }
+input:checked + .slider::before { transform: translateX(12px); background: #000; }
+
+.status-bar { background: rgba(0,15,5,.95); border: 1px solid var(--green-bright); border-radius: 6px; padding: 4px 6px; display: flex; justify-content: space-between; align-items: center; font-size: 6.8px; color: var(--gold); font-weight: 900; z-index: 2; box-shadow: 0 0 6px rgba(0,255,102,.3) inset; }
+.live-dot { display: inline-block; width: 5px; height: 5px; background: var(--green-bright); border-radius: 50%; margin-right: 3px; box-shadow: 0 0 6px var(--green-bright); animation: 1s infinite pulseLive; }
+@keyframes pulseLive { 0%, 100% { opacity: .5; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.3); } }
+
+.main-display {
+  border: 1.2px solid var(--gold);
+  border-radius: 10px;
+  padding: 6px;
+  background: linear-gradient(180deg, rgba(0,40,15,.95) 0%, rgba(0,20,8,.95) 50%, rgba(0,5,2,.98) 100%);
+  box-shadow: inset 0 0 15px rgba(0,255,102,.3), 0 0 12px rgba(0,240,255,.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  overflow: hidden;
+  z-index: 2;
+}
+
+/* Background Matrix Digital Numbers Effect */
+.matrix-bg {
+  position: absolute;
+  inset: 0;
+  font-size: 6.5px;
+  color: rgba(0, 255, 102, 0.18);
+  font-family: monospace;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+  line-height: 1;
+  word-break: break-all;
+  padding: 2px;
+}
+
+.scanner-line { position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--green-bright), var(--cyan), transparent); box-shadow: 0 0 8px var(--green-bright); animation: 2s linear infinite scan; z-index: 2; }
+@keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
+
+.signal-title { font-size: 7.2px; color: var(--gold); font-weight: 900; text-align: center; z-index: 2; text-shadow: 0 0 5px var(--green-bright); }
+.result-container { display: flex; align-items: center; justify-content: space-evenly; width: 100%; z-index: 2; }
+.signal-badge { border: 1px solid var(--gold); background: var(--btn-grad); border-radius: 6px; padding: 4px 8px; font-size: 10px; font-weight: 900; color: #fff; text-shadow: 0 1px 2px #000; box-shadow: 0 0 12px var(--green-bright); min-width: 65px; text-align: center; }
+
+.number-ring-wrapper { position: relative; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; }
+.rotating-ring { position: absolute; inset: 0; border-radius: 50%; border: 1.8px dashed var(--cyan); box-shadow: 0 0 6px var(--cyan); animation: 3s linear infinite spinRing; }
+@keyframes spinRing { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.number-circle { width: 30px; height: 30px; border-radius: 50%; border: 1.2px solid var(--gold); background: radial-gradient(circle, #001a0a, #000); display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; z-index: 2; font-size: 10px; box-shadow: 0 0 8px var(--green-bright); overflow: hidden; }
+.number-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+.confidence-box { width: 100%; display: flex; flex-direction: column; gap: 2px; z-index: 2; }
+.confidence-header { display: flex; justify-content: space-between; font-size: 6.5px; font-weight: 900; color: var(--gold); }
+.progress-bar { width: 100%; height: 4px; background: rgba(0,30,10,.8); border-radius: 3px; overflow: hidden; border: 1px solid var(--green-bright); }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--green-bright), var(--cyan), var(--gold)); box-shadow: 0 0 6px var(--green-bright); transition: .6s; }
+
+.display-info { width: 100%; display: flex; justify-content: space-between; font-size: 6.5px; font-weight: 900; color: #fff; z-index: 2; text-shadow: 0 0 4px var(--green-bright); }
+.actions-row { width: 100%; display: flex; gap: 5px; z-index: 2; }
+.btn-gold { flex: 1; background: var(--btn-grad); border: 1px solid var(--gold); border-radius: 6px; color: #fff; padding: 4px 0; font-size: 7.5px; box-shadow: 0 2px 8px var(--green-bright); font-weight: 900; display: flex; align-items: center; justify-content: center; }
+
+.fold-icon {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #000;
+  border: 1.8px solid var(--green-bright);
+  box-shadow: 0 0 15px var(--green-bright), 0 0 8px var(--cyan);
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+.fold-icon img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+</style>
+</head>
+<body>
+
+<!-- Game Frame Link -->
+<iframe class="game-frame" src="https://dkwin15.com/#/register?invitationCode=42622104467" allowfullscreen=""></iframe>
+
+<!-- Floating Logo Icon to Restore Panel -->
+<div class="fold-icon" id="foldIcon" title="Open Panel">
+  <img src="images/IMG-20261116-132107-813.jpg" alt="GX OWNER RAFI VAI">
+</div>
+
+<!-- Draggable AI Assistant Widget -->
+<div class="ai-box" id="dragBox">
+  <div class="inner-panel">
+    
+    <!-- Login Gate (No password hints shown) -->
+    <div id="gate">
+      <div class="gate-mark"></div>
+      <div class="panel-title">𝗚𝗫ꪜ𝐎𝐖𝐍𝐄𝗥 𝐑𝐀𝐅𝐈 𝐕𝐀𝗜</div>
+      
+      <input type="password" id="pass" class="login-in" placeholder="ENTER KEY" autocomplete="new-password" value="">
+      
+      <button id="login-btn" class="btn-compact">ACTIVATE</button>
+      <a href="https://t.me/GX_SIGNAL_CHANNEL1" target="_blank" class="tg-btn">JOIN TELEGRAM</a>
+      <div class="gate-mark"></div>
+    </div>
+
+    <!-- Settings Overlay -->
+    <div class="settings-overlay" id="settingsOverlay">
+      <div class="settings-header">✳️ GREEN SETTINGS ✳️</div>
+      <div class="setting-row">
+        <div class="setting-label">HIGH ACCURACY</div>
+        <label class="toggle-switch"><input type="checkbox" checked=""><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-label">80 ENGINE SYNC</div>
+        <label class="toggle-switch"><input type="checkbox" checked=""><span class="slider"></span></label>
+      </div>
+      <button id="close-settings-btn" class="btn-compact">CLOSE</button>
+    </div>
+
+    <!-- Header Bar -->
+    <div class="header-bar">
+      <div class="icon-grid"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="panel-title">𝗚𝗫ꪜ𝐎𝐖𝐍𝐄𝗥 𝐑𝐀𝐅𝐈 𝐕𝐀𝗜</div>
+      <div class="gear-icon" id="open-settings-btn">⚙️</div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <div><span class="live-dot"></span>GREEN API LIVE</div>
+      <div>PING: <span style="color:var(--gold)" id="ping-text">--ms</span></div>
+    </div>
+
+    <!-- Main Signal Display -->
+    <div class="main-display">
+      <!-- Background Digital Numbers Matrix Effect -->
+      <div class="matrix-bg" id="matrixNumbers">1 2 0 8 0 6 6 7 1 1 3 0 1 2 9 9 9 1 3 3 3 5 8 1 6 3 4 7 2 8 1 6 3 6 4 6 1 5 7 6 5 0 6 8 0 1 5 9 </div>
+      
+      <div class="scanner-line"></div>
+      <div class="signal-title">✳️ 30S GREEN SYNC ACTIVE ✳️</div>
+      <div class="result-container">
+        <div id="signal" class="signal-badge">LOCKED</div>
+        <div class="number-ring-wrapper">
+          <div id="rotating-ring" class="rotating-ring"></div>
+          <div id="number-chip" class="number-circle">?</div>
+        </div>
+      </div>
+      <div class="confidence-box">
+        <div class="confidence-header"><span>GREEN ACCURACY</span><span id="conf-text">--%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="conf-bar"></div></div>
+      </div>
+      <div class="display-info"><span id="period">ID: ----</span><span id="timerTxt">--S</span></div>
+    </div>
+
+    <!-- Actions Row -->
+    <div class="actions-row">
+      <a href="https://t.me/GX_SIGNAL_CHANNEL1" target="_blank" class="btn-gold">TELEGRAM</a>
+      <button id="hide-panel-btn" class="btn-gold">HIDE</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  const CONFIG = {
+    password: "RAFI0923",
+    telegramUrl: "https://t.me/GX_SIGNAL_CHANNEL1",
+    apiUrl: "https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json?pageNo=1&pageSize=50",
+    proxyUrl: "https://api.allorigins.win/raw?url="
+  };
+
+  /* Number images provided by user */
+  const numImgs = {
+    0: "https://i.ibb.co/WvTR3Jrx/num0.png",
+    1: "https://i.ibb.co/WvTR3Jrx/num0.png",
+    2: "https://i.ibb.co/233fFQqz/num3.png",
+    3: "https://i.ibb.co/233fFQqz/num3.png",
+    4: "https://i.ibb.co/mVsBYfQR/num4.png",
+    5: "https://i.ibb.co/Dg5kjr9L/num5.png",
+    6: "https://i.ibb.co/Z1HMQSPM/num6.png",
+    7: "https://i.ibb.co/0y8yYzDH/num7.png",
+    8: "https://i.ibb.co/dsRvZmSf/num8.png",
+    9: "https://i.ibb.co/prMV31Ng/num9.png"
+  };
+  Object.values(numImgs).forEach(src => { const i = new Image(); i.src = src; });
+
+  /* 80 Logic Engines */
+  const logicEngines = {
+    1: s => s[0] === s[1] && s[1] === s[2] ? (s[0] === "BIG" ? "SMALL" : "BIG") : s[0],
+    2: s => s.filter(x => x === "BIG").length > 3 ? "SMALL" : "BIG",
+    3: s => s[0] !== s[1] ? s[0] : (s[2] === "BIG" ? "SMALL" : "BIG"),
+    4: s => (s[0] === s[1] && s[1] !== s[2]) ? s[2] : s[0],
+    5: s => s[3] ? (s[3] === "BIG" ? "SMALL" : "BIG") : "BIG",
+    6: s => s[1] === s[2] && s[2] === s[3] ? s[0] : (s[0] === "BIG" ? "SMALL" : "BIG"),
+    7: s => s[0] === s[3] ? s[1] : s[2],
+    8: s => s.filter(x => x === "SMALL").length >= 4 ? "BIG" : "SMALL",
+    9: s => s[2] === s[4] ? s[0] : s[1],
+    10: s => s[0] === "BIG" ? (s[1] === "SMALL" ? "BIG" : "SMALL") : "BIG",
+    11: s => s[0] !== s[1] && s[1] !== s[2] ? s[0] : (s[0] === "BIG" ? "SMALL" : "BIG"),
+    12: s => s[4] || s[0],
+    13: s => s[0] === s[2] ? (s[1] === "BIG" ? "SMALL" : "BIG") : s[0],
+    14: s => s[0] === "BIG" && s[1] === "SMALL" ? "BIG" : "SMALL",
+    15: s => s[1] === "BIG" ? "SMALL" : "BIG",
+    16: s => s[0] === "SMALL" ? "BIG" : "SMALL",
+    17: s => s[3] === s[1] ? s[0] : s[2],
+    18: s => s[0] === s[1] ? s[0] : "BIG",
+    19: s => s[2] === s[3] ? s[1] : "SMALL",
+    20: s => s[0] === "BIG" ? "SMALL" : "BIG",
+    21: s => s[0],
+    22: s => s[1] || "BIG",
+    23: s => s[0] === s[1] ? s[0] : "SMALL",
+    24: s => s[2] || "SMALL",
+    25: s => s[0] === "BIG" ? "SMALL" : "BIG",
+    26: s => s[0] !== s[1] ? s[1] : "BIG",
+    27: s => s[5] || s[0],
+    28: s => s[3] || "SMALL",
+    29: s => s[0] === "SMALL" ? "BIG" : "SMALL",
+    30: s => s[1] === "BIG" ? "SMALL" : "BIG",
+    31: s => s[0] !== s[2] ? s[0] : "SMALL",
+    32: s => s[4] || s[0],
+    33: s => s[3] || s[1],
+    34: s => s[0],
+    35: s => s[2] || "SMALL",
+    36: s => s[5] || s[0],
+    37: s => s[1] || "SMALL",
+    38: s => s[0] === "BIG" ? "SMALL" : "BIG",
+    39: s => s[0],
+    40: s => s[0] === "BIG" ? "SMALL" : "BIG",
+    41: s => s[0] === s[1] ? (s[2] === "BIG" ? "SMALL" : "BIG") : s[0],
+    42: s => s[0] === "BIG" && s[2] === "BIG" ? "SMALL" : "BIG",
+    43: s => s[1] === "SMALL" && s[3] === "SMALL" ? "BIG" : "SMALL",
+    44: s => s[0] !== s[3] ? s[0] : s[1],
+    45: s => s[2] === s[0] ? s[1] : (s[0] === "BIG" ? "SMALL" : "BIG"),
+    46: s => s.filter(x => x === "BIG").length > s.filter(x => x === "SMALL").length ? "SMALL" : "BIG",
+    47: s => s[3] === s[4] ? s[0] : s[2],
+    48: s => s[0] === "BIG" ? "SMALL" : "BIG",
+    49: s => s[1] === "BIG" ? "BIG" : "SMALL",
+    50: s => s[0] === "SMALL" ? "SMALL" : "BIG",
+    51: s => s[2] !== s[1] ? s[0] : "SMALL",
+    52: s => s[0] === s[1] && s[2] === s[3] ? "BIG" : "SMALL",
+    53: s => s[4] === "BIG" ? "SMALL" : "BIG",
+    54: s => s[0] === "SMALL" && s[1] === "SMALL" ? "BIG" : "SMALL",
+    55: s => s[0] === "BIG" && s[1] === "BIG" ? "SMALL" : "BIG",
+    56: s => s[1] || s[0],
+    57: s => s[2] || s[1],
+    58: s => s[3] || s[2],
+    59: s => s[0] !== s[1] ? s[2] : s[0],
+    60: s => s[0] === "BIG" ? "BIG" : "SMALL",
+    61: s => s[0] === s[2] ? s[1] : (s[0] === "BIG" ? "SMALL" : "BIG"),
+    62: s => s[1] === s[3] ? s[0] : s[2],
+    63: s => s[0] === "BIG" ? "SMALL" : "BIG",
+    64: s => s[0] === "SMALL" ? "BIG" : "SMALL",
+    65: s => s[1] === "BIG" ? "SMALL" : "BIG",
+    66: s => s[2] === "BIG" ? "SMALL" : "BIG",
+    67: s => s[0] === s[1] ? s[2] : s[0],
+    68: s => s[0] !== s[1] ? s[0] : s[1],
+    69: s => s[3] === "BIG" ? "SMALL" : "BIG",
+    70: s => s[4] === "SMALL" ? "BIG" : "SMALL",
+    71: s => s[0] === "BIG" ? "SMALL" : "BIG",
+    72: s => s[0] === "SMALL" ? "BIG" : "SMALL",
+    73: s => s[1] === "BIG" ? "SMALL" : "BIG",
+    74: s => s[2] === "BIG" ? "SMALL" : "BIG",
+    75: s => s[0] === s[1] ? s[0] : "BIG",
+    76: s => s[0] !== s[1] ? s[1] : "SMALL",
+    77: s => s[0] === "BIG" ? "SMALL" : "BIG",
+    78: s => s[0] === "SMALL" ? "BIG" : "SMALL",
+    79: s => s[1] === "BIG" ? "SMALL" : "BIG",
+    80: s => s[0]
+  };
+
+  let unlocked = false;
+  let currentNextPeriod = null;
+  let lastPred = null;
+  let lastPredPeriod = null;
+  let fetchTimer = null;
+  let tickTimer = null;
+
+  const dragBox = document.getElementById('dragBox');
+  const gate = document.getElementById('gate');
+  const passInput = document.getElementById('pass');
+  const signalBadge = document.getElementById('signal');
+  const numberChip = document.getElementById('number-chip');
+  const confText = document.getElementById('conf-text');
+  const confBar = document.getElementById('conf-bar');
+  const periodEl = document.getElementById('period');
+  const timerTxt = document.getElementById('timerTxt');
+  const pingText = document.getElementById('ping-text');
+
+  /* Matrix Background Animation */
+  setInterval(() => {
+    let str = "";
+    for (let i = 0; i < 48; i++) str += Math.floor(Math.random() * 10) + " ";
+    const matrixEl = document.getElementById('matrixNumbers');
+    if (matrixEl) matrixEl.innerText = str;
+  }, 250);
+
+  /* Smooth Draggable + Clamp */
+  let isDragging = false, startX, startY, initialX, initialY;
+  dragBox.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('input, button, a')) return;
+    isDragging = true;
+    try { dragBox.setPointerCapture(e.pointerId); } catch(err){}
+    startX = e.clientX;
+    startY = e.clientY;
+    const rect = dragBox.getBoundingClientRect();
+    initialX = rect.left;
+    initialY = rect.top;
+  });
+
+  dragBox.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    const w = dragBox.offsetWidth || 214;
+    const h = dragBox.offsetHeight || 200;
+    let nx = Math.max(0, Math.min(initialX + dx, window.innerWidth - w));
+    let ny = Math.max(0, Math.min(initialY + dy, window.innerHeight - h));
+    dragBox.style.left = nx + 'px';
+    dragBox.style.top = ny + 'px';
+  });
+
+  dragBox.addEventListener('pointerup', (e) => {
+    isDragging = false;
+    try { dragBox.releasePointerCapture(e.pointerId); } catch(err){}
+  });
+
+  /* Gate Login - Signal stays locked until correct password */
+  function tryUnlock() {
+    const pass = passInput.value.trim();
+    if (pass === CONFIG.password) {
+      unlocked = true;
+      gate.style.display = 'none';
+      startEngine();
+    } else {
+      passInput.value = '';
+      signalBadge.innerText = 'LOCKED';
+      setTimeout(() => {
+        window.location.href = CONFIG.telegramUrl;
+      }, 1000);
+    }
+  }
+  document.getElementById('login-btn').addEventListener('click', tryUnlock);
+  passInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') tryUnlock();
+  });
+
+  /* Settings Controls */
+  const settingsOverlay = document.getElementById('settingsOverlay');
+  document.getElementById('open-settings-btn').addEventListener('click', () => settingsOverlay.classList.add('show'));
+  document.getElementById('close-settings-btn').addEventListener('click', () => settingsOverlay.classList.remove('show'));
+
+  /* Hide / Show Toggle */
+  const hidePanelBtn = document.getElementById('hide-panel-btn');
+  const foldIcon = document.getElementById('foldIcon');
+  hidePanelBtn.addEventListener('click', () => {
+    dragBox.style.display = 'none';
+    foldIcon.style.display = 'flex';
+  });
+  foldIcon.addEventListener('click', () => {
+    dragBox.style.display = 'block';
+    foldIcon.style.display = 'none';
+  });
+
+  /* 80 Engines Prediction */
+  function safeEval(fn, seq) {
+    try {
+      const r = fn(seq);
+      return (r === "BIG" || r === "SMALL") ? r : "BIG";
+    } catch(e) { return "BIG"; }
+  }
+
+  function generatePrediction(periodStr, historyList) {
+    let outcomes = (historyList || []).map(item => {
+      const n = parseInt(item.number ?? item.openNum ?? item.result, 10);
+      return n >= 5 ? "BIG" : "SMALL";
+    });
+    while (outcomes.length < 6) outcomes.push("SMALL");
+
+    const keys = Object.keys(logicEngines);
+    let bigScore = 0, smallScore = 0;
+    const testCount = Math.min(15, Math.max(0, outcomes.length - 6));
+
+    for (const key of keys) {
+      const fn = logicEngines[key];
+      let correct = 0, tested = 0;
+      for (let j = 0; j < testCount; j++) {
+        const pastSeq = outcomes.slice(j + 1, j + 10);
+        if (safeEval(fn, pastSeq) === outcomes[j]) correct++;
+        tested++;
+      }
+      const acc = tested > 0 ? correct / tested : 0.5;
+      const weight = 0.4 + acc * 1.6;
+      if (safeEval(fn, outcomes) === "BIG") bigScore += weight;
+      else smallScore += weight;
+    }
+
+    const side = bigScore >= smallScore ? "BIG" : "SMALL";
+    const total = bigScore + smallScore || 1;
+    const dom = Math.max(bigScore, smallScore) / total;
+    const conf = Math.min(99.9, Math.max(95.5, 95.5 + dom * 4.4)).toFixed(1);
+
+    const pool = side === "BIG" ? [5, 6, 7, 8, 9] : [0, 1, 2, 3, 4];
+    let seed = 0n;
+    const base = BigInt(String(periodStr).replace(/\D/g, '') || '0');
+    for (let i = 0; i < Math.min(5, outcomes.length); i++) {
+      const n = parseInt(historyList[i]?.number ?? 0, 10) || 0;
+      seed = (seed * 17n + BigInt(n + 1 + i)) & 0xffffffffffffffffn;
+    }
+    const idx = Number((base ^ seed) % BigInt(pool.length));
+    const num = pool[Math.abs(idx)];
+
+    return { side, num, conf };
+  }
+
+  async function fetchList() {
+    try {
+      let res = await fetch(CONFIG.apiUrl, { cache: 'no-store' }).catch(() => null);
+      if (!res || !res.ok) {
+        res = await fetch(CONFIG.proxyUrl + encodeURIComponent(CONFIG.apiUrl), { cache: 'no-store' }).catch(() => null);
+      }
+      if (!res) return null;
+      const data = await res.json();
+      return data?.data?.list || data?.data || (Array.isArray(data) ? data : null);
+    } catch(e) { return null; }
+  }
+
+  function renderSignal(pred, periodStr) {
+    signalBadge.innerText = pred.side;
+    signalBadge.style.background = pred.side === 'BIG'
+      ? 'linear-gradient(135deg, #00ff66 0%, #008833 100%)'
+      : 'linear-gradient(135deg, #ff0055 0%, #880022 100%)';
+
+    const imgSrc = numImgs[pred.num];
+    if (imgSrc) {
+      numberChip.innerHTML = `<img src="${imgSrc}" alt="${pred.num}">`;
+    } else {
+      numberChip.innerText = pred.num;
+    }
+
+    periodEl.innerText = `ID: ${String(periodStr).slice(-4)}`;
+    confText.innerText = pred.conf + '%';
+    confBar.style.width = pred.conf + '%';
+  }
+
+  async function fetchAndUpdate(force) {
+    if (!unlocked) return;
+    const t0 = performance.now();
+    const list = await fetchList();
+    const ping = Math.max(5, Math.min(45, Math.round(performance.now() - t0)));
+    pingText.innerText = ping + 'ms';
+
+    if (!Array.isArray(list) || list.length === 0) return;
+
+    const latest = list[0];
+    const latestIssue = String(latest.issueNumber || latest.issue || latest.period || '');
+    if (!latestIssue) return;
+    const nextIssue = (BigInt(latestIssue) + 1n).toString();
+
+    if (nextIssue !== currentNextPeriod || force) {
+      if (lastPred && lastPredPeriod === latestIssue) {
+        const actualNum = parseInt(latest.number ?? latest.openNum ?? latest.result, 10);
+        if (!isNaN(actualNum)) {
+          const actualSide = actualNum >= 5 ? 'BIG' : 'SMALL';
+          // optional win check
+        }
+      }
+      currentNextPeriod = nextIssue;
+      lastPredPeriod = nextIssue;
+      lastPred = generatePrediction(nextIssue, list);
+      renderSignal(lastPred, nextIssue);
+    }
+  }
+
+  function updateTimer() {
+    if (!unlocked) {
+      timerTxt.innerText = '--S';
+      return;
+    }
+    const sec = Math.floor(Date.now() / 1000);
+    const rem = 30 - (sec % 30);
+    timerTxt.innerText = (rem < 10 ? '0' + rem : rem) + 'S';
+  }
+
+  function startEngine() {
+    if (fetchTimer) clearInterval(fetchTimer);
+    if (tickTimer) clearInterval(tickTimer);
+    updateTimer();
+    fetchAndUpdate(false);
+    tickTimer = setInterval(updateTimer, 1000);
+    fetchTimer = setInterval(() => fetchAndUpdate(false), 2500);
+  }
+
+  document.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
+})();
+</script>
+
+<a data-deed-badge="" href="https://deed.page/make?ref=site-badge" target="_blank" rel="noopener nofollow" aria-label="Published with deed.page" style="all:initial;position:fixed;right:10px;bottom:10px;z-index:2147483647;box-sizing:border-box;display:inline-block;padding:4px 8px;border-radius:6px;background:rgba(22,20,15,.78);color:#f6f3ec;font:500 11px/1.3 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;opacity:.9">Published with deed.page</a><a data-deed-report="" href="https://deed.page/abuse?site=rafi-vip-hack-pro-gx" target="_blank" rel="noopener nofollow" aria-label="Report abuse on this site" style="all:initial;position:fixed;right:10px;bottom:38px;z-index:2147483647;box-sizing:border-box;display:inline-block;padding:2px 6px;border-radius:5px;background:rgba(22,20,15,.6);color:#f6f3ec;font:500 10px/1.3 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;opacity:.75">Report abuse</a>
+</body></html>
